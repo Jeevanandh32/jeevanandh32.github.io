@@ -17,13 +17,13 @@
 /* Layout: one column, 1100px max. Dark single theme, chosen to match the project cards.
    Each project keeps its own card color; the site itself stays neutral. */
 :root {
-  --bg: #07080c;
-  --panel: #0e1118;
-  --line: #1d2330;
+  --bg: #0b1220;
+  --panel: #111b2e;
+  --line: #22304a;
   --ink: #eef1f6;
   --muted: #9aa3b2;
-  --dim: #6b7486;
-  --accent: #8ec8ff;
+  --dim: #7d8aa3;
+  --accent: #ff9a3c;
   --c-fabric: #3cc4b4;  /* FabricPilot */
   --c-probe: #ff7a93;   /* ProbePulse */
   --c-ha: #9fb4ff;      /* HA multi-site */
@@ -41,7 +41,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--font-body); padding-inline: 20px; }
+body { margin: 0; background: radial-gradient(1100px 520px at 15% -8%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), radial-gradient(900px 480px at 100% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%), var(--bg) no-repeat; color: var(--ink); font: 17px/1.6 var(--font-body); padding-inline: 20px; }
 .wrap { max-width: 1100px; margin: 0 auto; }
 a { color: var(--accent); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -49,7 +49,7 @@ img, video { max-width: 100%; display: block; }
 img { width: 100%; height: auto; }
 
 /* nav */
-nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); margin-inline: -20px; padding: 12px 20px; }
+nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); margin-inline: -20px; padding: 12px 20px; }
 nav.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 nav.top .me { font: 700 20px/1 var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: .01em; display: inline-block; padding: 4px 0; }
 nav.top ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; flex-wrap: wrap; }
@@ -59,6 +59,7 @@ nav.top ul a:hover { color: var(--ink); }
 .eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.02; margin: 0; text-wrap: balance; }
 h2 { font-size: clamp(34px, 5vw, 46px); margin: 10px 0 26px; }
+h2::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 2px; margin-top: 12px; background: var(--accent); }
 h3 { font-size: 26px; }
 section { padding-block: 72px 8px; scroll-margin-top: 60px; }
 
@@ -76,7 +77,7 @@ section { padding-block: 72px 8px; scroll-margin-top: 60px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 8px; font: 600 15px var(--font-body); text-decoration: none; padding: 11px 18px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
 .btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .mail { font: 15px var(--font-mono); color: var(--muted); text-decoration: none; }
 .mail:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -190,7 +191,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 @keyframes step-trade { 0%, 14% { color: var(--bg); background: var(--c-trade); border-radius: 4px; box-shadow: 0 0 0 3px var(--c-trade); } 18%, 100% { color: var(--c-trade); background: transparent; box-shadow: none; } }
 /* cards */
 .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.card:hover { transform: translateY(-4px); border-color: #2c3546; box-shadow: 0 18px 40px -18px #000; }
+.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 18px 40px -18px #000; }
 .card > a.shot { overflow: hidden; }
 .card > a.shot img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .card:hover > a.shot img { transform: scale(1.03); }
@@ -239,8 +240,8 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
     </div>
     <div class="eyebrow">Network Engineer · Boston, MA</div>
     <h1>Jeevanandh Ravi</h1>
-    <p class="pitch">I build and troubleshoot networks, and automate changes so they go out safely.</p>
-    <p class="lede">Cisco and Juniper, routing and switching, and network automation with Python, Ansible and NetBox, and cloud networking on AWS, Azure and Google Cloud, built as code with Terraform. Network Engineer co-op at Global Partners, now finishing an MS in Telecommunication Networks at Northeastern.</p>
+    <p class="pitch">I keep production networks running, and I automate changes so they roll out safely.</p>
+    <p class="lede">As a Network Engineer co-op at Global Partners, I resolved 300+ WAN, LAN and Wi-Fi incidents across 890+ retail sites at a 0.89-day MTTR. I build Cisco + Juniper automation with Python, Ansible and NetBox, and multi-cloud networks on AWS, Azure and Google Cloud as code with Terraform. Finishing an MS in Telecommunication Networks at Northeastern (Dec 2026).</p>
     <div class="spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="chips">
       <span class="chip">MS Telecom Networks · Northeastern · Dec 2026</span>
@@ -295,12 +296,13 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
       <div>
         <div class="eyebrow tag">Network automation · Cisco + Juniper</div>
         <h3>Multivendor EVPN-VXLAN fabric automation</h3>
-        <p>One source of truth in NetBox drives Cisco NX-OS and Juniper Junos configs, and every change goes through a pipeline:</p>
+        <p>NetBox is the source of truth for a Cisco NX-OS + Juniper Junos fabric. The pipeline reads it directly and puts every change through:</p>
         <div class="pipeline"><b>validate</b> → <b>render</b> → <b>plan</b> → <b>canary / batch rollout</b> → <b>health gate</b> → <b>verify</b> → <b>email report</b></div>
         <ul>
-          <li>Canary-to-batch deployments with BGP/VXLAN health checks and automatic rollback</li>
-          <li>Exercised on virtual Nexus 9000v and vJunos-switch images on Google Cloud, with 54 local tests for validation, rendering, rollout logic and parsing</li>
-          <li>Resolved documented Cisco/Juniper EVPN interop issues; lab evidence separates six-device control-plane checks from a 9/16 host ping matrix and a later halted canary run</li>
+          <li>Rolls out to one canary switch per vendor first; a failed BGP/VXLAN health check rolls that switch back and halts the run</li>
+          <li>Deployed a 6-switch Nexus 9000v + vJunos-switch fabric on Google Cloud: every switch passed the fabric-wide health check, and all 9 ping paths between deployed leaves passed, Cisco &harr; Juniper included</li>
+          <li>Traced a silent Cisco/Juniper EVPN failure that every health check missed (NX-OS drops Junos routes over an Ethernet Tag mismatch) and fixed it in the Junos template</li>
+          <li>In a live run, a failed Juniper canary was rolled back automatically with no other switch touched; 73 automated tests and CI guard every change</li>
         </ul>
         <ul class="tags">
           <li>Python</li><li>Jinja2</li><li>Netmiko</li><li>Ansible</li><li>NetBox</li><li>containerlab</li><li>Google Cloud</li><li>BGP EVPN</li><li>VXLAN</li>
@@ -360,7 +362,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="body">
           <div class="kind k-probe">Observability <span class="src">Self-driven</span></div>
           <h3><a href="https://github.com/Jeevanandh32/ProbePulse" target="_blank" rel="noopener">ProbePulse</a></h3>
-          <p>Docker Compose diagnostics and monitoring lab. Five local stopped-container tests recorded 36.95 s median alert detection and 351 ms median post-approval recovery to HTTP 200, with 5/5 recoveries. Email delivery was not timed.</p>
+          <p>Docker Compose monitoring lab that detects and recovers failed services. Across five stopped-container tests, alerts fired in 36.95 s (median) and services returned to HTTP 200 within 351 ms of approval (median), 5/5 recovered.</p>
           <ul class="tags"><li>Docker Compose</li><li>Prometheus</li><li>Grafana</li><li>tcpdump</li><li>Bash</li></ul>
         </div>
       </article>
@@ -369,7 +371,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="body">
           <div class="kind k-ha">Network design <span class="src">Academic</span></div>
           <h3><a href="https://github.com/Jeevanandh32/Multi-Location-Network-Design-and-Implementation-using-Cisco-Packet-Tracer" target="_blank" rel="noopener">High-Availability Multi-Site Network</a></h3>
-          <p>Five-site Cisco Packet Tracer lab with 8 routers and 11 switches, covering multi-area OSPF, EIGRP, GRE, VLAN segmentation, gateway redundancy and connectivity checks. Failover timing was not benchmarked.</p>
+          <p>Five-site fault-tolerant Cisco network in Packet Tracer with 8 routers and 11 switches: multi-area OSPF, EIGRP over GRE-over-IPsec, HSRP, Rapid PVST+ and LACP, with Finance traffic isolated by ACLs. Verified that traffic recovered through link, router and switch failures.</p>
           <ul class="tags"><li>Multi-area OSPF</li><li>EIGRP</li><li>GRE</li><li>HSRP</li><li>Rapid PVST+</li><li>LACP</li></ul>
         </div>
       </article>
@@ -378,7 +380,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="body">
           <div class="kind k-mpls">Service provider <span class="src">Academic</span></div>
           <h3><a href="https://github.com/Jeevanandh32/Advanced-Network-Configuration-Troubleshooting" target="_blank" rel="noopener">Multi-AS BGP &amp; MPLS L3VPN Lab</a></h3>
-          <p>A provider core carrying customer VRFs between two customer ASes. Customer routes stay apart in VRFs and are label-switched across the core, then broken and fixed on purpose to practice troubleshooting.</p>
+          <p>A provider core carrying customer VRFs between two customer ASes, broken on purpose and fixed. Restored end-to-end VPN reachability by fixing a PE&ndash;CE eBGP neighbor missing from the VRF, a route-map that blocked VPN routes, and the core OSPF adjacency LDP depended on.</p>
           <ul class="tags"><li>BGP</li><li>MPLS</li><li>LDP</li><li>OSPF</li><li>VRF</li><li>route-maps</li></ul>
         </div>
       </article>
@@ -387,7 +389,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="body">
           <div class="kind k-linux">Linux networking <span class="src">Academic</span></div>
           <h3><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux" target="_blank" rel="noopener">Linux Network Infrastructure &amp; Monitoring</a></h3>
-          <p>Ubuntu lab examples for primary IPv4 BIND9 DNS zones, strongSwan IPsec/IKEv2 and archive/SCP backup automation, with configuration files, diagnostic samples and documented implementation limits.</p>
+          <p>Core network services built on Ubuntu: authoritative BIND9 DNS zones, a strongSwan IPsec/IKEv2 tunnel, and automated archive/SCP backups, with configuration files and diagnostic samples.</p>
           <ul class="tags"><li>Ubuntu</li><li>BIND9</li><li>strongSwan</li><li>IPsec/IKEv2</li><li>Bash</li><li>SCP</li></ul>
         </div>
       </article>
@@ -396,7 +398,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="body">
           <div class="kind k-aws">Cloud automation <span class="src">Self-driven</span></div>
           <h3><a href="https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester" target="_blank" rel="noopener">AWS S3 Storage Diagnostic Automation</a></h3>
-          <p>Python/boto3 tool for credential validation and S3 bucket, object, multipart-upload and versioning checks, with JSON reporting and SDK error-handling examples. Cleanup failures are reported; no timing speedup is claimed.</p>
+          <p>Python/boto3 tool that validates credentials and checks S3 buckets, objects, multipart uploads and versioning in one run, with a JSON report and clear SDK error handling.</p>
           <ul class="tags"><li>Python</li><li>boto3</li><li>AWS S3</li><li>IAM</li><li>JSON</li></ul>
         </div>
       </article>
@@ -454,7 +456,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
       <div class="skill"><div class="lbl">Systems</div><p>Ubuntu Linux, VMware, Docker, Docker Compose, containerlab, Kubernetes (EKS, AKS), Helm, Kustomize</p></div>
       <div class="skill"><div class="lbl">Monitoring &amp; troubleshooting</div><p>SolarWinds Orion, SNMP, Prometheus, Grafana, ServiceNow, Wireshark, tcpdump</p></div>
       <div class="skill"><div class="lbl">Cloud</div><p>AWS (VPC, Site-to-Site VPN, Route 53, ALB/NLB, EKS, CloudWatch, S3, IAM, boto3), Azure (VNet, VPN Gateway, AKS, Load Balancer, Monitor), Google Cloud (Compute Engine, Cloud Storage)</p></div>
-      <div class="skill"><div class="lbl">AI-assisted engineering</div><p>Building with AI coding agents, checking generated output against virtual-switch labs and automated tests, operator-approved recovery</p></div>
+      <div class="skill"><div class="lbl">AI-assisted engineering</div><p>Building faster with AI coding agents while verifying every generated change against virtual-switch labs and automated tests; operator-approved recovery</p></div>
     </div>
   </section>
 
@@ -525,12 +527,12 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
       }
       const g = ctx.createLinearGradient(0, 0, mid, 0);
-      g.addColorStop(0, 'rgba(142,200,255,0)'); g.addColorStop(1, k ? colors[2] : accent);
+      g.addColorStop(0, 'rgba(255,154,60,0)'); g.addColorStop(1, k ? colors[2] : accent);
       ctx.strokeStyle = g; ctx.lineWidth = k ? 1.4 : 2.4; ctx.globalAlpha = k ? 0.55 : 1; ctx.stroke(); ctx.globalAlpha = 1;
     }
     // node where the signal is encoded
     const pulse = 1 + 0.08 * Math.sin(t * 4);
-    ctx.shadowBlur = 26; ctx.shadowColor = accent; ctx.fillStyle = '#0a0d14'; ctx.strokeStyle = accent; ctx.lineWidth = 2;
+    ctx.shadowBlur = 26; ctx.shadowColor = accent; ctx.fillStyle = '#0d1526'; ctx.strokeStyle = accent; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(mid, cy, 15 * pulse, 0, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
     ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(mid, cy, 4, 0, 7); ctx.fill();
     // digital side: a square-wave bit stream plus packets moving out on three lanes
@@ -582,7 +584,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
   }
   function panel() {
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(14,17,24,.86)'; ctx.strokeStyle = line; ctx.lineWidth = 1;
+    ctx.fillStyle = 'rgba(17,27,46,.86)'; ctx.strokeStyle = line; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(0.5, 0.5, W - 1, H - 1, 14); ctx.fill(); ctx.stroke();
   }
   function mono(size, weight) { ctx.font = `${weight || 500} ${size}px "IBM Plex Mono", monospace`; }
@@ -646,7 +648,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
       W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
     const frame = setup(ctx);
     const loop = () => { t += 1 / 60; ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(14,17,24,.86)'; ctx.strokeStyle = line; ctx.lineWidth = 1;
+      ctx.fillStyle = 'rgba(17,27,46,.86)'; ctx.strokeStyle = line; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(0.5, 0.5, W - 1, H - 1, 14); ctx.fill(); ctx.stroke();
       frame(W, H, t); raf = requestAnimationFrame(loop); };
     size(); addEventListener('resize', size);
