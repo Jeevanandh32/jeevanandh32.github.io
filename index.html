@@ -142,8 +142,8 @@ section { padding-block: 72px 8px; scroll-margin-top: 60px; }
 .badge-cred > div { min-width: 0; }
 .badge-cred > a { flex: none; }
 .badge-cred img.badge { width: 84px; height: 84px; flex: none; border-radius: 6px; }
-.badge-cred img.badge.round { border-radius: 50%; }
-.badge-cred img.badge.shield, .hero-badges img.shield { border-radius: 0; filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 6px rgba(140,64,192,.35)); }
+.badge-cred img.badge.round, .cert img.badge.round { border-radius: 50%; }
+.badge-cred img.badge.shield, .cert img.badge.shield, .hero-badges img.shield { border-radius: 0; filter: drop-shadow(0 0 1px rgba(255,255,255,.55)) drop-shadow(0 0 6px rgba(140,64,192,.35)); }
 
 .contact { padding-block: 72px 40px; }
 .contact p { color: var(--muted); max-width: 56ch; }
@@ -230,6 +230,20 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 .job.with-viz > #ring, .job.with-viz > .viz { grid-row: 1; }
 @media (max-width: 860px) { .job.with-viz > #ring, .job.with-viz > .viz { grid-row: auto; } }
 .jobskills { display: inline-block; margin-top: 12px; font: 14px var(--font-mono); }
+.cert { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: start; }
+.cert .cbadge img.badge { width: 96px; height: 96px; transition: transform .3s; }
+.cert:hover .cbadge img.badge { transform: rotate(-6deg) scale(1.05); }
+.valid { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font: 12.5px var(--font-mono); color: var(--dim); }
+.vbar { flex: 1; max-width: 220px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.vbar i { display: block; height: 100%; width: var(--left, 100%); background: linear-gradient(90deg, var(--c-sophos), var(--accent)); border-radius: 3px; }
+.used { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font: 12.5px var(--font-mono); }
+.used span { color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-size: 11.5px; }
+.used a { border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; text-decoration: none; }
+.used a:hover { border-color: var(--accent); }
+.verify { display: inline-block; margin-top: 14px; font: 13px var(--font-mono); }
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+@media (max-width: 700px) { .edu { grid-template-columns: minmax(0, 1fr); } .cert { grid-template-columns: 72px minmax(0, 1fr); } .cert .cbadge img.badge { width: 72px; height: 72px; } }
+.edu-ms { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
 /* cards */
 .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 18px 40px -18px #000; }
@@ -545,14 +559,50 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
   <section>
     <div class="eyebrow">Education &amp; certification</div>
     <h2>Credentials</h2>
+    <p class="stack-intro">Every certification is verifiable on Credly, and the networking ones are backed by a project on this page where I used them.</p>
     <div class="creds">
-      <div class="cred"><div class="lbl">Education · Expected Dec 2026</div><h3>MS, Telecommunication Networks</h3><p>Northeastern University, Boston · GPA 3.7</p></div>
-      <div class="cred"><div class="lbl">Education · 2020 – 2024</div><h3>B.E., Electronics and Communication Engineering</h3><p>Anna University</p></div>
-      <div class="cred badge-cred"><a href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url" target="_blank" rel="noopener"><img class="badge round" src="assets/jncia-junos-badge.png" alt="HPE JNCIA-Junos Certified Associate badge" width="120" height="120"></a><div><div class="lbl">Certification · Oct 2026 – Oct 2029</div><h3>JNCIA-Junos</h3><p>Juniper Networks Certified Associate, Junos (HPE)</p></div></div>
-      <div class="cred badge-cred"><a href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url" target="_blank" rel="noopener"><img class="badge" src="assets/amd-rocm-badge.png" alt="AMD ROCm Certified Associate badge" width="120" height="120"></a><div><div class="lbl">Certification · Oct 2026 – Oct 2028</div><h3>AMD ROCm Certified Associate</h3><p>AMD · GPU computing with the ROCm software stack</p></div></div>
-      <div class="cred badge-cred"><a href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url" target="_blank" rel="noopener"><img class="badge shield" src="assets/terraform-associate-badge.png" alt="HashiCorp Certified: Terraform Associate (004) badge" width="120" height="120"></a><div><div class="lbl">Certification · Nov 2026 – Nov 2028</div><h3>HashiCorp Terraform Associate (004)</h3><p>HashiCorp · Infrastructure as code with Terraform</p></div></div>
-      <div class="cred badge-cred"><a href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url" target="_blank" rel="noopener"><img class="badge round" src="assets/aws-application-networking-badge.png" alt="AWS Application Networking Demonstrated microcredential badge" width="120" height="120"></a><div><div class="lbl">Microcredential · Nov 2026 – Nov 2027</div><h3>AWS Application Networking</h3><p>AWS Training and Certification · Hands-on lab exam</p></div></div>
+      <div class="cred cert">
+        <a class="cbadge" href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url" target="_blank" rel="noopener"><img class="badge round" src="assets/jncia-junos-badge.png" alt="HPE JNCIA-Junos Certified Associate badge" width="120" height="120"></a>
+        <div class="cbody">
+          <div class="lbl">Certification · Juniper (HPE)</div><h3>JNCIA-Junos</h3><p>Juniper Networks Certified Associate, Junos</p>
+          <div class="valid" data-from="2026-10" data-to="2029-10"><div class="vbar"><i></i></div><span>Oct 2026 – Oct 2029</span></div>
+          <div class="used"><span>Put to work in</span><a href="#fabricpilot">FabricPilot</a></div>
+          <a class="verify" href="https://www.credly.com/badges/e5376b58-1848-4cb8-8b9a-ee32a6ad1a65/public_url" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+      </div>
+      <div class="cred cert">
+        <a class="cbadge" href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url" target="_blank" rel="noopener"><img class="badge round" src="assets/aws-application-networking-badge.png" alt="AWS Application Networking Demonstrated microcredential badge" width="120" height="120"></a>
+        <div class="cbody">
+          <div class="lbl">Microcredential · AWS</div><h3>AWS Application Networking</h3><p>Hands-on lab exam, AWS Training and Certification</p>
+          <div class="valid" data-from="2026-11" data-to="2027-11"><div class="vbar"><i></i></div><span>Nov 2026 – Nov 2027</span></div>
+          <div class="used"><span>Put to work in</span><a href="#cloudbridge">CloudBridge</a></div>
+          <a class="verify" href="https://www.credly.com/badges/03a6de74-6eb8-4782-a961-c115e34026ed/public_url" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+      </div>
+      <div class="cred cert">
+        <a class="cbadge" href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url" target="_blank" rel="noopener"><img class="badge shield" src="assets/terraform-associate-badge.png" alt="HashiCorp Certified: Terraform Associate (004) badge" width="120" height="120"></a>
+        <div class="cbody">
+          <div class="lbl">Certification · HashiCorp</div><h3>Terraform Associate (004)</h3><p>Infrastructure as code with Terraform</p>
+          <div class="valid" data-from="2026-11" data-to="2028-11"><div class="vbar"><i></i></div><span>Nov 2026 – Nov 2028</span></div>
+          <div class="used"><span>Put to work in</span><a href="#cloudbridge">CloudBridge</a><a href="#tradehunt">TradeHunt</a><a href="#vpn">Sophos VPN lab</a></div>
+          <a class="verify" href="https://www.credly.com/badges/108ebacc-e498-498b-83f1-58f7ebb84bac/public_url" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+      </div>
+      <div class="cred cert">
+        <a class="cbadge" href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url" target="_blank" rel="noopener"><img class="badge" src="assets/amd-rocm-badge.png" alt="AMD ROCm Certified Associate badge" width="120" height="120"></a>
+        <div class="cbody">
+          <div class="lbl">Certification · AMD</div><h3>AMD ROCm Certified Associate</h3><p>GPU computing with the ROCm software stack</p>
+          <div class="valid" data-from="2026-10" data-to="2028-10"><div class="vbar"><i></i></div><span>Oct 2026 – Oct 2028</span></div>
+          
+          <a class="verify" href="https://www.credly.com/badges/75b9c09d-8ff1-4e77-b0ec-b56a134a1db6/public_url" target="_blank" rel="noopener">Verify on Credly ↗</a>
+        </div>
+      </div>
     </div>
+    <div class="edu">
+      <div class="cred edu-ms"><div class="lbl">Education · Graduating Dec 2026</div><h3>MS, Telecommunication Networks</h3><p>Northeastern University, Boston · GPA 3.7</p></div>
+      <div class="cred"><div class="lbl">Education · 2020 – 2024</div><h3>B.E., Electronics and Communication Engineering</h3><p>Anna University</p></div>
+    </div>
+    <p class="stack-note">Also: Master Network Automation with Python for Network Engineers (Udemy).</p>
   </section>
 
   <section class="contact" id="contact">
@@ -818,6 +868,15 @@ document.querySelectorAll('.jobskills').forEach(a => a.addEventListener('click',
   const b = document.querySelector('.pf[data-k="' + a.dataset.filter + '"]');
   if (b && b.getAttribute('aria-pressed') !== 'true') setTimeout(() => b.click(), 350);
 }));
+</script>
+<script>
+document.querySelectorAll('.valid').forEach(v => {
+  const d = x => { const [y, m] = x.split('-').map(Number); return new Date(y, m - 1, 1).getTime(); };
+  const from = d(v.dataset.from), to = d(v.dataset.to), now = Date.now();
+  const left = Math.max(0, Math.min(1, (to - now) / (to - from)));
+  v.querySelector('i').style.setProperty('--left', (left * 100).toFixed(1) + '%');
+  v.title = Math.round(left * 100) + '% of the validity period left';
+});
 </script>
 </body>
 </html>
