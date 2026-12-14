@@ -266,7 +266,36 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 
   <section id="work">
     <div class="eyebrow">Featured project</div>
-    <h2 id="cloudbridge" style="scroll-margin-top: 110px">CloudBridge</h2>
+    <h2 id="edgelock" style="scroll-margin-top: 110px">EdgeLock</h2>
+    <div class="featured edge">
+      <div class="poster">
+        <a href="https://github.com/Jeevanandh32/EdgeLock" target="_blank" rel="noopener"><img src="assets/edgelock.webp" alt="EdgeLock: zero-trust access with no VPN and no open ports; QUIC-block outage cut from 176 s to 25 s; exposure detected within 2 s; 0 of 14 fault injections failed open" width="1600" height="800"></a>
+        <img src="assets/edgelock-watchdog.svg" alt="Animated race: with outbound QUIC blocked, the built-in fallback restores users in 176.4 s; with the watchdog, in 25.2 s" width="1480" height="600" loading="lazy">
+      </div>
+      <div>
+        <div class="eyebrow tag">Network security · Zero trust</div>
+        <h3>VPN-free zero-trust access, broken on purpose and fixed with my own tools</h3>
+        <p>An internal app published through Cloudflare Tunnel with no VPN and no open inbound ports, behind Cloudflare Access with per-path identity policies. I injected 14 failures with a probe every 0.5 s, then built two tools for the gaps:</p>
+        <div class="pipeline"><b>Tunnel (outbound only)</b> → <b>Access policies</b> → <b>inject 14 faults</b> → <b>measure</b> → <b>QUIC watchdog</b> → <b>fail-closed guard</b></div>
+        <ul>
+          <li>Connector crash, origin loss, network drop, replica failover and a pf firewall blocking UDP: 0 of 14 fault injections failed open. Every failure was an outage or a login page, never exposure</li>
+          <li>A firewall silently dropping QUIC (UDP 7844) caused a 176 s outage because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in 25.2 s (−86%), auto-revert to QUIC, 0 false alarms during a full network outage</li>
+          <li>A fail-closed guard checks the app from an attacker's view every 2 s (path tricks, forged tokens and headers, IPv6, DNS). A Bypass policy attached on purpose was flagged in the first round, while /admin stayed protected by its own Access app</li>
+        </ul>
+        <ul class="tags">
+          <li>Cloudflare Tunnel</li><li>Cloudflare Access</li><li>Zero trust</li><li>QUIC / HTTP/2</li><li>macOS pf</li><li>Python</li><li>DNS</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/Jeevanandh32/EdgeLock" target="_blank" rel="noopener">Code on GitHub →</a>
+          <a href="https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md" target="_blank" rel="noopener">Failure analysis →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Featured project</div>
+    <h2 id="cloudbridge" style="scroll-margin-top: 70px">CloudBridge</h2>
     <div class="featured cloud">
       <video controls playsinline preload="metadata" poster="assets/cloudbridge.webp" aria-label="CloudBridge 2-minute walkthrough with music">
         <source src="assets/cloudbridge-demo.mp4" type="video/mp4">
@@ -346,35 +375,6 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="links">
           <a href="https://github.com/Jeevanandh32/TradeHunt" target="_blank" rel="noopener">Code on GitHub →</a>
           <a href="https://github.com/Jeevanandh32/TradeHunt/blob/main/RESULTS.md" target="_blank" rel="noopener">Measured results →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">Featured project</div>
-    <h2 id="edgelock" style="scroll-margin-top: 70px">EdgeLock</h2>
-    <div class="featured edge">
-      <div class="poster">
-        <a href="https://github.com/Jeevanandh32/EdgeLock" target="_blank" rel="noopener"><img src="assets/edgelock.webp" alt="EdgeLock: zero-trust access with no VPN and no open ports; QUIC-block outage cut from 176 s to 25 s; exposure detected within 2 s; 0 of 14 fault injections failed open" width="1600" height="800" loading="lazy"></a>
-        <img src="assets/edgelock-watchdog.svg" alt="Animated race: with outbound QUIC blocked, the built-in fallback restores users in 176.4 s; with the watchdog, in 25.2 s" width="1480" height="600" loading="lazy">
-      </div>
-      <div>
-        <div class="eyebrow tag">Network security · Zero trust</div>
-        <h3>VPN-free zero-trust access, broken on purpose and fixed with my own tools</h3>
-        <p>An internal app published through Cloudflare Tunnel with no VPN and no open inbound ports, behind Cloudflare Access with per-path identity policies. I injected 14 failures with a probe every 0.5 s, then built two tools for the gaps:</p>
-        <div class="pipeline"><b>Tunnel (outbound only)</b> → <b>Access policies</b> → <b>inject 14 faults</b> → <b>measure</b> → <b>QUIC watchdog</b> → <b>fail-closed guard</b></div>
-        <ul>
-          <li>Connector crash, origin loss, network drop, replica failover and a pf firewall blocking UDP: 0 of 14 fault injections failed open. Every failure was an outage or a login page, never exposure</li>
-          <li>A firewall silently dropping QUIC (UDP 7844) caused a 176 s outage because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in 25.2 s (−86%), auto-revert to QUIC, 0 false alarms during a full network outage</li>
-          <li>A fail-closed guard checks the app from an attacker's view every 2 s (path tricks, forged tokens and headers, IPv6, DNS). A Bypass policy attached on purpose was flagged in the first round, while /admin stayed protected by its own Access app</li>
-        </ul>
-        <ul class="tags">
-          <li>Cloudflare Tunnel</li><li>Cloudflare Access</li><li>Zero trust</li><li>QUIC / HTTP/2</li><li>macOS pf</li><li>Python</li><li>DNS</li>
-        </ul>
-        <div class="links">
-          <a href="https://github.com/Jeevanandh32/EdgeLock" target="_blank" rel="noopener">Code on GitHub →</a>
-          <a href="https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md" target="_blank" rel="noopener">Failure analysis →</a>
         </div>
       </div>
     </div>
