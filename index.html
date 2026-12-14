@@ -196,6 +196,30 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 .featured > .poster { display: grid; gap: 16px; }
 @media (min-width: 861px) { .featured > .poster { position: sticky; top: 84px; } }
 .featured .poster img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #0b1220; }
+/* skills: a layered stack, each skill traced to where it was used */
+.stack-intro { color: var(--muted); max-width: 760px; margin: 0 0 18px; }
+.pfilter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 22px; }
+.pf { font: 500 13px/1 var(--font-mono); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: border-color .2s, background .2s; }
+.pf i { width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
+.pf:hover, .pf[aria-pressed="true"] { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 16%, var(--panel)); }
+.pcount { font: 13px/1 var(--font-mono); color: var(--dim); margin-left: 6px; }
+.stack { display: grid; gap: 10px; position: relative; }
+.layer { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 18px; }
+.lyr b { display: block; font: 700 22px/1 var(--font-mono); color: var(--accent); }
+.lyr span { font: 500 12.5px/1.3 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.layer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.layer li { font: 13px/1 var(--font-mono); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; display: inline-flex; align-items: center; gap: 7px; transition: opacity .25s, border-color .25s, transform .25s; }
+.dots { display: inline-flex; gap: 3px; }
+.d { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.d-e { background: var(--c-edge); } .d-c { background: var(--c-cloud); } .d-f { background: var(--c-fabric); }
+.d-t { background: var(--c-trade); } .d-w { background: #f472b6; } .d-o { background: #94a3b8; }
+.stack[data-sel] li { opacity: .22; }
+.stack[data-sel] li.on { opacity: 1; border-color: var(--sel); transform: translateY(-2px); }
+.stack-note { color: var(--dim); font-size: 15px; margin: 16px 0 0; }
+@media (max-width: 760px) { .layer { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+/* packet climbing the stack */
+.stack::before { content: ""; position: absolute; left: -9px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: climb 7s ease-in-out infinite; }
+@keyframes climb { 0% { top: calc(100% - 30px); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 20px; opacity: 0; } }
 /* cards */
 .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 18px 40px -18px #000; }
@@ -495,17 +519,13 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 
   <section id="skills">
     <div class="eyebrow">Skills</div>
-    <h2>What I work with</h2>
-    <div class="skills">
-      <div class="skill"><div class="lbl">Networking</div><p>TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, ECMP, EVPN-VXLAN, MPLS L3VPN, multicast (PIM-SSM, IGMPv3), IPsec/IKEv2, DHCP, DNS, NAT/PAT, QUIC / HTTP/2</p></div>
-      <div class="skill"><div class="lbl">Security</div><p>Zero-trust access (Cloudflare Tunnel, Cloudflare Access, identity policies, service tokens), IPsec site-to-site VPN, Sophos Firewall, nftables, macOS pf, ACLs, Kubernetes NetworkPolicy, fail-open / fail-closed testing</p></div>
-      <div class="skill"><div class="lbl">Platforms</div><p>Cisco IOS/IOS XE, Cisco NX-OS, Cisco Meraki Dashboard, Junos OS, Arista EOS, Sophos Firewall (SFOS), Cloudflare Zero Trust</p></div>
-      <div class="skill"><div class="lbl">Automation</div><p>Python, Bash, Terraform, Ansible, Netmiko, NetBox, Jinja2, FastAPI, YAML, REST APIs, JSON, Git</p></div>
-      <div class="skill"><div class="lbl">Systems</div><p>Ubuntu Linux, macOS (launchd, pf), VMware, Docker, Docker Compose, containerlab, Kubernetes (EKS, AKS), Helm, Kustomize</p></div>
-      <div class="skill"><div class="lbl">Monitoring &amp; troubleshooting</div><p>SolarWinds Orion, SNMP, Prometheus, Grafana, ServiceNow, Wireshark, tcpdump, synthetic probes, fault injection</p></div>
-      <div class="skill"><div class="lbl">Cloud</div><p>AWS (VPC, Site-to-Site VPN, Route 53, ALB/NLB, EKS, CloudWatch, S3, IAM, boto3), Azure (VNet, VPN Gateway, AKS, Load Balancer, Monitor), Google Cloud (Compute Engine, Cloud Storage), Cloudflare (DNS, Tunnel, Access)</p></div>
-      <div class="skill"><div class="lbl">AI-assisted engineering</div><p>Building faster with AI coding agents while verifying every generated change against virtual-switch labs and automated tests; operator-approved recovery</p></div>
+    <h2>Skills, traced to where I used them</h2>
+    <p class="stack-intro">Stacked like the network itself: platforms and switching at the bottom, observability on top. Each dot is a project or job where I used the skill. Pick one to see what it proved.</p>
+    <div class="pfilter" role="group" aria-label="Show skills used in"><button type="button" class="pf" data-k="e" aria-pressed="false" style="--pc:var(--c-edge)"><i></i>EdgeLock</button><button type="button" class="pf" data-k="c" aria-pressed="false" style="--pc:var(--c-cloud)"><i></i>CloudBridge</button><button type="button" class="pf" data-k="f" aria-pressed="false" style="--pc:var(--c-fabric)"><i></i>FabricPilot</button><button type="button" class="pf" data-k="t" aria-pressed="false" style="--pc:var(--c-trade)"><i></i>TradeHunt</button><button type="button" class="pf" data-k="w" aria-pressed="false" style="--pc:#f472b6"><i></i>Global Partners</button><button type="button" class="pf" data-k="o" aria-pressed="false" style="--pc:#94a3b8"><i></i>Other labs</button><span class="pcount" aria-live="polite"></span></div>
+    <div class="stack">
+      <div class="layer"><div class="lyr"><b>OBS</b><span>Observe &amp; test</span></div><ul><li data-p="e c t">Fault injection<span class=dots><i class="d d-e"></i><i class="d d-c"></i><i class="d d-t"></i></span></li><li data-p="e">Synthetic probes<span class=dots><i class="d d-e"></i></span></li><li data-p="t o">Prometheus<span class=dots><i class="d d-t"></i><i class="d d-o"></i></span></li><li data-p="t o">Grafana<span class=dots><i class="d d-t"></i><i class="d d-o"></i></span></li><li data-p="t c o">tcpdump<span class=dots><i class="d d-t"></i><i class="d d-c"></i><i class="d d-o"></i></span></li><li data-p="w">SolarWinds Orion<span class=dots><i class="d d-w"></i></span></li><li data-p="w">IP SLA<span class=dots><i class="d d-w"></i></span></li><li data-p="w">ServiceNow<span class=dots><i class="d d-w"></i></span></li><li data-p="">SNMP</li><li data-p="">Wireshark</li></ul></div><div class="layer"><div class="lyr"><b>AUTO</b><span>Automation &amp; IaC</span></div><ul><li data-p="e c f t">Python<span class=dots><i class="d d-e"></i><i class="d d-c"></i><i class="d d-f"></i><i class="d d-t"></i></span></li><li data-p="c t o">Terraform<span class=dots><i class="d d-c"></i><i class="d d-t"></i><i class="d d-o"></i></span></li><li data-p="f">Ansible<span class=dots><i class="d d-f"></i></span></li><li data-p="f">NetBox<span class=dots><i class="d d-f"></i></span></li><li data-p="f">Netmiko<span class=dots><i class="d d-f"></i></span></li><li data-p="f">Jinja2<span class=dots><i class="d d-f"></i></span></li><li data-p="e">FastAPI<span class=dots><i class="d d-e"></i></span></li><li data-p="o">Bash<span class=dots><i class="d d-o"></i></span></li><li data-p="e c f t o">Git<span class=dots><i class="d d-e"></i><i class="d d-c"></i><i class="d d-f"></i><i class="d d-t"></i><i class="d d-o"></i></span></li><li data-p="f">REST APIs<span class=dots><i class="d d-f"></i></span></li></ul></div><div class="layer"><div class="lyr"><b>CLOUD</b><span>Cloud &amp; compute</span></div><ul><li data-p="c">AWS Transit Gateway<span class=dots><i class="d d-c"></i></span></li><li data-p="c">AWS Site-to-Site VPN<span class=dots><i class="d d-c"></i></span></li><li data-p="c">EKS<span class=dots><i class="d d-c"></i></span></li><li data-p="c">Azure VPN Gateway<span class=dots><i class="d d-c"></i></span></li><li data-p="c">AKS<span class=dots><i class="d d-c"></i></span></li><li data-p="f t">Google Cloud<span class=dots><i class="d d-f"></i><i class="d d-t"></i></span></li><li data-p="e">Cloudflare<span class=dots><i class="d d-e"></i></span></li><li data-p="o">Docker<span class=dots><i class="d d-o"></i></span></li><li data-p="f t">containerlab<span class=dots><i class="d d-f"></i><i class="d d-t"></i></span></li><li data-p="c">Kubernetes<span class=dots><i class="d d-c"></i></span></li></ul></div><div class="layer"><div class="lyr"><b>SEC</b><span>Security &amp; zero trust</span></div><ul><li data-p="e">Cloudflare Access<span class=dots><i class="d d-e"></i></span></li><li data-p="e">Cloudflare Tunnel<span class=dots><i class="d d-e"></i></span></li><li data-p="e">Zero-trust policies<span class=dots><i class="d d-e"></i></span></li><li data-p="c o">IPsec / IKEv2<span class=dots><i class="d d-c"></i><i class="d d-o"></i></span></li><li data-p="w">DMVPN<span class=dots><i class="d d-w"></i></span></li><li data-p="o">Sophos Firewall<span class=dots><i class="d d-o"></i></span></li><li data-p="c">nftables<span class=dots><i class="d d-c"></i></span></li><li data-p="e">macOS pf<span class=dots><i class="d d-e"></i></span></li><li data-p="w o">ACLs<span class=dots><i class="d d-w"></i><i class="d d-o"></i></span></li><li data-p="c o">NAT / PAT<span class=dots><i class="d d-c"></i><i class="d d-o"></i></span></li><li data-p="c">NetworkPolicy<span class=dots><i class="d d-c"></i></span></li><li data-p="w">Port security<span class=dots><i class="d d-w"></i></span></li></ul></div><div class="layer"><div class="lyr"><b>L4–7</b><span>Transport, DNS &amp; apps</span></div><ul><li data-p="e">QUIC / HTTP/2<span class=dots><i class="d d-e"></i></span></li><li data-p="e c o">DNS<span class=dots><i class="d d-e"></i><i class="d d-c"></i><i class="d d-o"></i></span></li><li data-p="c">Route 53<span class=dots><i class="d d-c"></i></span></li><li data-p="c">Azure DNS<span class=dots><i class="d d-c"></i></span></li><li data-p="c">Traffic Manager<span class=dots><i class="d d-c"></i></span></li><li data-p="o">BIND9<span class=dots><i class="d d-o"></i></span></li><li data-p="w">DHCP<span class=dots><i class="d d-w"></i></span></li><li data-p="e t">TCP / UDP<span class=dots><i class="d d-e"></i><i class="d d-t"></i></span></li></ul></div><div class="layer"><div class="lyr"><b>L3</b><span>Routing</span></div><ul><li data-p="c f o">BGP<span class=dots><i class="d d-c"></i><i class="d d-f"></i><i class="d d-o"></i></span></li><li data-p="t o">OSPF<span class=dots><i class="d d-t"></i><i class="d d-o"></i></span></li><li data-p="w o">EIGRP<span class=dots><i class="d d-w"></i><i class="d d-o"></i></span></li><li data-p="c">ECMP<span class=dots><i class="d d-c"></i></span></li><li data-p="f">BGP EVPN<span class=dots><i class="d d-f"></i></span></li><li data-p="o">MPLS / LDP<span class=dots><i class="d d-o"></i></span></li><li data-p="o">VRF<span class=dots><i class="d d-o"></i></span></li><li data-p="t">PIM-SSM<span class=dots><i class="d d-t"></i></span></li><li data-p="t">IGMPv3<span class=dots><i class="d d-t"></i></span></li><li data-p="o">GRE<span class=dots><i class="d d-o"></i></span></li><li data-p="e">IPv6<span class=dots><i class="d d-e"></i></span></li></ul></div><div class="layer"><div class="lyr"><b>L2</b><span>Switching &amp; wireless</span></div><ul><li data-p="w o">VLANs / 802.1Q<span class=dots><i class="d d-w"></i><i class="d d-o"></i></span></li><li data-p="f">VXLAN<span class=dots><i class="d d-f"></i></span></li><li data-p="o">STP / RSTP<span class=dots><i class="d d-o"></i></span></li><li data-p="o">HSRP<span class=dots><i class="d d-o"></i></span></li><li data-p="o">LACP<span class=dots><i class="d d-o"></i></span></li><li data-p="w">Wi-Fi<span class=dots><i class="d d-w"></i></span></li><li data-p="w">QoS<span class=dots><i class="d d-w"></i></span></li></ul></div><div class="layer"><div class="lyr"><b>OS</b><span>Platforms</span></div><ul><li data-p="w o">Cisco IOS / IOS XE<span class=dots><i class="d d-w"></i><i class="d d-o"></i></span></li><li data-p="f">Cisco NX-OS<span class=dots><i class="d d-f"></i></span></li><li data-p="f">Junos OS<span class=dots><i class="d d-f"></i></span></li><li data-p="t">Arista EOS<span class=dots><i class="d d-t"></i></span></li><li data-p="w">Meraki<span class=dots><i class="d d-w"></i></span></li><li data-p="o">Sophos SFOS<span class=dots><i class="d d-o"></i></span></li><li data-p="o">Ubuntu Linux<span class=dots><i class="d d-o"></i></span></li><li data-p="e">macOS (launchd)<span class=dots><i class="d d-e"></i></span></li></ul></div>
     </div>
+    <p class="stack-note">Also: AI coding agents, with every generated change verified against virtual-switch labs, automated tests and measurements.</p>
   </section>
 
   <section>
@@ -540,7 +560,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Scroll reveal for cards, jobs, skills and credentials
-  const items = document.querySelectorAll('.card, .job, .skill, .cred, .featured > *');
+  const items = document.querySelectorAll('.card, .job, .layer, .cred, .featured > *');
   items.forEach(el => el.classList.add('reveal'));
   if (still || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); }
   else {
@@ -763,6 +783,20 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
       ctx.fillText('SSD1306 128×64 · I2C · TI MSPM0L1306', 16, H - 18);
     };
   });
+})();
+</script>
+<script>
+(() => {
+  const stack = document.querySelector('.stack'), btns = document.querySelectorAll('.pf'), count = document.querySelector('.pcount');
+  if (!stack) return;
+  btns.forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k, on = stack.dataset.sel !== k;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(on && x === b)));
+    stack.querySelectorAll('li').forEach(li => li.classList.toggle('on', on && li.dataset.p.split(' ').includes(k)));
+    if (on) { stack.dataset.sel = k; stack.style.setProperty('--sel', getComputedStyle(b).getPropertyValue('--pc'));
+      count.textContent = stack.querySelectorAll('li.on').length + ' skills used in ' + b.textContent; }
+    else { delete stack.dataset.sel; count.textContent = ''; }
+  }));
 })();
 </script>
 </body>
