@@ -33,6 +33,7 @@
   --c-sophos: #34d399;  /* Sophos site-to-site VPN */
   --c-cloud: #38bdf8;   /* CloudBridge multi-cloud */
   --c-trade: #fbbf24;   /* TradeHunt market data */
+  --c-edge: #f38020;    /* EdgeLock zero trust */
   --font-display: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -189,6 +190,12 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 .featured.trade .tag { color: var(--c-trade); }
 .featured.trade .pipeline b { color: var(--c-trade); animation-name: step-trade; }
 @keyframes step-trade { 0%, 14% { color: var(--bg); background: var(--c-trade); border-radius: 4px; box-shadow: 0 0 0 3px var(--c-trade); } 18%, 100% { color: var(--c-trade); background: transparent; box-shadow: none; } }
+.featured.edge .tag { color: var(--c-edge); }
+.featured.edge .pipeline b { color: var(--c-edge); animation-name: step-edge; }
+@keyframes step-edge { 0%, 14% { color: var(--bg); background: var(--c-edge); border-radius: 4px; box-shadow: 0 0 0 3px var(--c-edge); } 18%, 100% { color: var(--c-edge); background: transparent; box-shadow: none; } }
+.featured > .poster { display: grid; gap: 16px; }
+@media (min-width: 861px) { .featured > .poster { position: sticky; top: 84px; } }
+.featured .poster img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #0b1220; }
 /* cards */
 .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 18px 40px -18px #000; }
@@ -241,7 +248,7 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
     <div class="eyebrow">Network Engineer · Boston, MA</div>
     <h1>Jeevanandh Ravi</h1>
     <p class="pitch">I keep production networks running, and I automate changes so they roll out safely.</p>
-    <p class="lede">As a Network Engineer co-op at Global Partners, I resolved 300+ WAN, LAN and Wi-Fi incidents across 890+ retail sites at a 0.89-day MTTR. I build Cisco + Juniper automation with Python, Ansible and NetBox, and multi-cloud networks on AWS, Azure and Google Cloud as code with Terraform. Finishing an MS in Telecommunication Networks at Northeastern (Dec 2026).</p>
+    <p class="lede">As a Network Engineer co-op at Global Partners, I resolved 300+ WAN, LAN and Wi-Fi incidents across 890+ retail sites at a 0.89-day MTTR. I build Cisco + Juniper automation with Python, Ansible and NetBox, and multi-cloud networks on AWS, Azure and Google Cloud as code with Terraform. I also build zero-trust remote access with Cloudflare and test how it fails. Finishing an MS in Telecommunication Networks at Northeastern (Dec 2026).</p>
     <div class="spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="chips">
       <span class="chip">MS Telecom Networks · Northeastern · Dec 2026</span>
@@ -339,6 +346,35 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
         <div class="links">
           <a href="https://github.com/Jeevanandh32/TradeHunt" target="_blank" rel="noopener">Code on GitHub →</a>
           <a href="https://github.com/Jeevanandh32/TradeHunt/blob/main/RESULTS.md" target="_blank" rel="noopener">Measured results →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Featured project</div>
+    <h2 id="edgelock" style="scroll-margin-top: 70px">EdgeLock</h2>
+    <div class="featured edge">
+      <div class="poster">
+        <a href="https://github.com/Jeevanandh32/EdgeLock" target="_blank" rel="noopener"><img src="assets/edgelock.webp" alt="EdgeLock: zero-trust access with no VPN and no open ports; QUIC-block outage cut from 176 s to 25 s; exposure detected within 2 s; 0 of 14 fault injections failed open" width="1600" height="800" loading="lazy"></a>
+        <img src="assets/edgelock-watchdog.svg" alt="Animated race: with outbound QUIC blocked, the built-in fallback restores users in 176.4 s; with the watchdog, in 25.2 s" width="1480" height="600" loading="lazy">
+      </div>
+      <div>
+        <div class="eyebrow tag">Network security · Zero trust</div>
+        <h3>VPN-free zero-trust access, broken on purpose and fixed with my own tools</h3>
+        <p>An internal app published through Cloudflare Tunnel with no VPN and no open inbound ports, behind Cloudflare Access with per-path identity policies. I injected 14 failures with a probe every 0.5 s, then built two tools for the gaps:</p>
+        <div class="pipeline"><b>Tunnel (outbound only)</b> → <b>Access policies</b> → <b>inject 14 faults</b> → <b>measure</b> → <b>QUIC watchdog</b> → <b>fail-closed guard</b></div>
+        <ul>
+          <li>Connector crash, origin loss, network drop, replica failover and a pf firewall blocking UDP: 0 of 14 fault injections failed open. Every failure was an outage or a login page, never exposure</li>
+          <li>A firewall silently dropping QUIC (UDP 7844) caused a 176 s outage because the HTTP/2 fallback waits out exponential backoff. My watchdog probes the path with a real QUIC packet and pins HTTP/2 itself: users back in 25.2 s (−86%), auto-revert to QUIC, 0 false alarms during a full network outage</li>
+          <li>A fail-closed guard checks the app from an attacker's view every 2 s (path tricks, forged tokens and headers, IPv6, DNS). A Bypass policy attached on purpose was flagged in the first round, while /admin stayed protected by its own Access app</li>
+        </ul>
+        <ul class="tags">
+          <li>Cloudflare Tunnel</li><li>Cloudflare Access</li><li>Zero trust</li><li>QUIC / HTTP/2</li><li>macOS pf</li><li>Python</li><li>DNS</li>
+        </ul>
+        <div class="links">
+          <a href="https://github.com/Jeevanandh32/EdgeLock" target="_blank" rel="noopener">Code on GitHub →</a>
+          <a href="https://github.com/Jeevanandh32/EdgeLock/blob/main/docs/failure-analysis.md" target="_blank" rel="noopener">Failure analysis →</a>
         </div>
       </div>
     </div>
@@ -450,7 +486,8 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
     <div class="eyebrow">Skills</div>
     <h2>What I work with</h2>
     <div class="skills">
-      <div class="skill"><div class="lbl">Networking</div><p>TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, EVPN-VXLAN, MPLS, IPsec/IKEv2, DHCP, DNS, NAT/PAT</p></div>
+      <div class="skill"><div class="lbl">Networking</div><p>TCP/IP, IPv4/IPv6 subnetting, VLANs, 802.1Q, STP/RSTP, OSPF, BGP, EVPN-VXLAN, MPLS, IPsec/IKEv2, DHCP, DNS, NAT/PAT, QUIC</p></div>
+      <div class="skill"><div class="lbl">Security</div><p>Zero-trust access (Cloudflare Tunnel, Cloudflare Access, service tokens), IPsec site-to-site VPN, Sophos Firewall, nftables, macOS pf, ACLs, Kubernetes NetworkPolicy</p></div>
       <div class="skill"><div class="lbl">Platforms</div><p>Cisco IOS/IOS XE, Cisco NX-OS, Cisco Meraki Dashboard, Junos OS</p></div>
       <div class="skill"><div class="lbl">Automation</div><p>Python, Bash, Terraform, Ansible, Netmiko, NetBox, Jinja2, YAML, REST APIs, JSON, Git</p></div>
       <div class="skill"><div class="lbl">Systems</div><p>Ubuntu Linux, VMware, Docker, Docker Compose, containerlab, Kubernetes (EKS, AKS), Helm, Kustomize</p></div>
