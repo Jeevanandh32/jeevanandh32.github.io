@@ -220,6 +220,16 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 /* packet climbing the stack */
 .stack::before { content: ""; position: absolute; left: -9px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: climb 7s ease-in-out infinite; }
 @keyframes climb { 0% { top: calc(100% - 30px); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 20px; opacity: 0; } }
+.kpis { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 112px; }
+.kpi b { display: block; font: 700 26px/1.1 var(--font-display); color: var(--accent); }
+.kpi span { font: 11.5px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.grp { font: 500 12px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 14px 0 8px; }
+.job .tags { margin: 16px 0 0; }
+.job.with-viz > .jtext { grid-column: 1; grid-row: 1; }
+.job.with-viz > #ring, .job.with-viz > .viz { grid-row: 1; }
+@media (max-width: 860px) { .job.with-viz > #ring, .job.with-viz > .viz { grid-row: auto; } }
+.jobskills { display: inline-block; margin-top: 12px; font: 14px var(--font-mono); }
 /* cards */
 .card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 18px 40px -18px #000; }
@@ -479,40 +489,44 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
   <section id="experience">
     <div class="eyebrow">Experience</div>
     <h2>Where I've worked</h2>
+    <p class="stack-intro">Production first: the co-op is where I learned what real outages look like. The labs on this page are how I go deeper.</p>
     <div class="jobs">
       <div class="job with-viz">
         <canvas id="term" class="viz" role="img" aria-label="Terminal running Linux networking lab commands"></canvas>
+        <div class="jtext">
         <div class="when">Sep 2026 – Present</div>
         <h3>Graduate Teaching Assistant, Linux for Network Engineers</h3>
         <div class="org">Northeastern University · Boston, MA</div>
-        <ul>
-          <li>Co-run hands-on Linux labs with the professor for 25+ graduate students: Ubuntu and Bash scripting</li>
-          <li>Write technical guides, code samples and lab summaries; troubleshoot student VM setups on Windows and macOS</li>
-        </ul>
+        <div class="kpis"><div class="kpi"><b>25+</b><span>graduate students</span></div></div>
+        <div class="grp">Teach</div><ul><li>Co-run hands-on Linux labs with the professor: Ubuntu, Bash scripting and grep/awk/sed</li><li>Write step-by-step lab guides, code samples and lab summaries</li></ul>
+        <div class="grp">Troubleshoot</div><ul><li>Fix students' Windows and macOS VM setups live during labs</li></ul>
+        <ul class="tags"><li>Ubuntu</li><li>Bash</li><li>grep / awk / sed</li><li>VMs</li></ul>
+        </div>
       </div>
       <div class="job with-viz">
         <canvas id="ring" aria-label="300+ incidents resolved, 88% same-day" role="img"></canvas>
+        <div class="jtext">
         <div class="when">Jan 2026 – Jun 2026</div>
         <h3>Network Engineer (Co-op)</h3>
-        <div class="org">Global Partners · Newton, MA</div>
-        <ul>
-          <li>Resolved <span class="stat">300+</span> WAN, LAN, Wi-Fi and POS incidents across <span class="stat">890+</span> retail sites at a <span class="stat">0.89-day</span> MTTR, <span class="stat">90%</span> without reassignment</li>
-          <li>Isolated VLAN, port-security, DHCP and DMVPN faults on Cisco ISR using SolarWinds Orion, IP SLA and interface counters</li>
-          <li>Drove <span class="stat">60+</span> carrier escalations and handled <span class="stat">50+</span> after-hours outages on call</li>
-          <li>Configured Cisco routers, switches and Meraki APs for new sites; provisioned MG52E cellular backup gateways and verified failover</li>
-          <li>Upgraded Cisco IOS on new ISR routers and set up PDU/RPDU and UPS network access</li>
-          <li>Trained <span class="stat">7</span> IT engineers on a replica site lab to take over Layer 1 support</li>
-        </ul>
+        <div class="org">Global Partners · Newton, MA · 890+ retail sites</div>
+        <div class="kpis"><div class="kpi"><b>300+</b><span>incidents resolved</span></div><div class="kpi"><b>0.89 d</b><span>MTTR</span></div><div class="kpi"><b>88%</b><span>same day</span></div><div class="kpi"><b>90%</b><span>no reassignment</span></div></div>
+        <div class="grp">Troubleshoot</div><ul><li>Resolved WAN, LAN, Wi-Fi and POS incidents across the retail network, documenting each fix in ServiceNow</li><li>Isolated Layer 1–3 root causes on Cisco ISR routers and switches (VLAN mismatches, port-security violations, DHCP errors, DMVPN tunnel failures) with SolarWinds Orion, IP SLA, ARP/MAC tables and interface counters</li><li>Drove <span class="stat">60+</span> ISP and carrier escalations to restoration and handled <span class="stat">50+</span> after-hours outages on call, coordinating onsite technicians and store managers until service returned</li></ul>
+        <div class="grp">Deploy</div><ul><li>Configured Cisco routers, switches and Meraki APs for new sites (VLANs, trunks, DHCP, DMVPN, EIGRP, ACLs, voice VLANs with QoS) and validated connectivity before go-live</li><li>Supported the Cradlepoint-to-Meraki cellular backup migration: provisioned MG52E gateways and verified failover when the primary circuit dropped</li><li>Prepared new ISR routers for rollout (IOS upgrades, security licenses) and set up network access for PDU/RPDU and UPS units</li></ul>
+        <div class="grp">Enable</div><ul><li>Built a replica site lab and trained <span class="stat">7</span> IT engineers to handle Layer 1 support, freeing the network team for Layer 2/3 work</li></ul>
+        <ul class="tags"><li>Cisco ISR</li><li>Meraki</li><li>DMVPN</li><li>EIGRP</li><li>VLANs</li><li>QoS</li><li>SolarWinds Orion</li><li>IP SLA</li><li>ServiceNow</li></ul>
+        <a class="jobskills" href="#skills" data-filter="w">See every skill I used here in the skills stack →</a>
+        </div>
       </div>
       <div class="job with-viz">
         <canvas id="oled" class="viz" role="img" aria-label="128 by 64 OLED screen showing a charging case battery filling up"></canvas>
+        <div class="jtext">
         <div class="when">Jan 2024 – May 2024</div>
         <h3>Research &amp; Development Intern</h3>
         <div class="org">boAt (Imagine Marketing) · Bangalore, India</div>
-        <ul>
-          <li>Prototyped C firmware for a TWS charging case: TI MSPM0L1306 MCU and SSD1306 OLED over I2C, versioned in Git</li>
-          <li>Worked with hardware, QA and product teams on display integration within form-factor and cost limits</li>
-        </ul>
+        <div class="grp">Build</div><ul><li>Prototyped and debugged C firmware for a TWS earbud charging case: TI MSPM0L1306 MCU driving an SSD1306 OLED over I2C, versioned in Git</li></ul>
+        <div class="grp">Collaborate</div><ul><li>Worked with hardware, QA and product teams on display integration within form-factor and cost limits, and documented test and debugging procedures</li></ul>
+        <ul class="tags"><li>C</li><li>TI MSPM0L1306</li><li>I2C</li><li>SSD1306 OLED</li><li>Git</li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -798,6 +812,12 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
     else { delete stack.dataset.sel; count.textContent = ''; }
   }));
 })();
+</script>
+<script>
+document.querySelectorAll('.jobskills').forEach(a => a.addEventListener('click', () => {
+  const b = document.querySelector('.pf[data-k="' + a.dataset.filter + '"]');
+  if (b && b.getAttribute('aria-pressed') !== 'true') setTimeout(() => b.click(), 350);
+}));
 </script>
 </body>
 </html>
