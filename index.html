@@ -198,6 +198,14 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 /* home lab */
 .featured.lab .tag { color: var(--c-lab); }
 .lab-intro { color: var(--muted); max-width: 70ch; margin: 0 0 30px; }
+.lab-rack { margin: 0 0 22px; }
+.lab-rack img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #0b1220; }
+.lab-rack figcaption { font: 13px/1.5 var(--font-mono); color: var(--muted); margin-top: 10px; }
+.labstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 40px; }
+.labstats div { border: 1px solid var(--line); border-top: 3px solid var(--c-lab); border-radius: 10px; background: var(--panel); padding: 16px 18px; }
+.labstats b { display: block; font: 700 28px/1.1 var(--font-mono); color: var(--ink); margin-bottom: 6px; }
+.labstats span { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+@media (max-width: 760px) { .labstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .featured h4 { font: 500 13px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c-lab); margin: 22px 0 10px; }
 @media (min-width: 861px) { .featured > .poster { position: sticky; top: 84px; } }
 .featured .poster img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #0b1220; }
@@ -354,10 +362,21 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
     <div class="eyebrow">Home lab</div>
     <h2>Physical hardware, cabled by hand</h2>
     <p class="lab-intro">Cloud and container labs hide the cables, the console and the hardware&rsquo;s quirks. This rack is where I work with them: every build is configured over a console cable and backed by the router&rsquo;s own output.</p>
+    <figure class="lab-rack">
+      <img src="assets/homelab-rack.svg" alt="Rack view of the home lab: SW1 Catalyst 3560, R1 and R2 Cisco 1921 with HWIC-4ESW, R3 Cisco 1921 and a planned FortiGate 40F, with five cables: VLAN 12, the trunk to R2, VLAN 23, the direct link and the VRF trunk, plus one console cable moved between devices" width="1480" height="655" loading="lazy">
+      <figcaption>Every cable in the lab, port to port. One USB console cable moves from device to device; the FortiGate 40F is the next addition.</figcaption>
+    </figure>
+    <div class="labstats">
+      <div><b>4 + 1</b><span>Cisco devices on the rack, FortiGate next</span></div>
+      <div><b>5</b><span>cables: two VLANs, an 802.1Q trunk, a direct link and a VRF trunk</span></div>
+      <div><b>2</b><span>equal-cost next hops to R3, both installed in CEF</span></div>
+      <div><b>11</b><span>real faults logged with cause and fix</span></div>
+    </div>
     <div class="featured lab">
       <div class="poster">
-        <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab" target="_blank" rel="noopener"><img src="assets/cisco-isis-ecmp.webp" alt="IS-IS ECMP lab: a direct R1 to R3 link at cost 20 ties with a two-hop path through R2 at 10 + 10, with a VRF-Lite trunk between R1 and R2" width="1600" height="800" loading="lazy"></a>
-        <img src="assets/homelab-rack.svg" alt="Rack view of the home lab: SW1 Catalyst 3560, R1 and R2 Cisco 1921 with HWIC-4ESW, R3 Cisco 1921 and a planned FortiGate 40F, with five cables: VLAN 12, the trunk to R2, VLAN 23, the direct link and the VRF trunk, plus one console cable moved between devices" width="1480" height="655" loading="lazy">
+        <img src="assets/homelab-ecmp.svg" alt="Animation: three CEF lookups on R1 with the same destination and different sources; 10.255.0.1 exits Gi0/1 directly, 10.0.12.1 and 10.0.13.1 exit Gi0/0 through R2" width="1480" height="600" loading="lazy">
+        <img src="assets/homelab-dot1q.svg" alt="Animation: router-on-a-stick, a packet from R1 to R3 through R2 with the 802.1Q tag changing from untagged to 12, routed to 23, then untagged" width="1480" height="600" loading="lazy">
+        <img src="assets/homelab-vrf.svg" alt="Animation: VRF-Lite, customers TEST and CUSTOMER-B both reach 172.16.0.2 over their own VLAN; the global table cannot" width="1480" height="600" loading="lazy">
       </div>
       <div>
         <div class="eyebrow tag">Build 01 · IS-IS · ECMP · VRF-Lite</div>
