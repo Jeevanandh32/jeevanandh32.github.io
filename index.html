@@ -29,7 +29,7 @@
   --c-ha: #9fb4ff;      /* HA multi-site */
   --c-mpls: #f5a142;    /* MPLS L3VPN */
   --c-linux: #5ee08f;   /* Linux */
-  --c-aws: #b9a3fb;     /* AWS S3 */
+  --c-aws: #b9a3fb;
   --c-sophos: #34d399;  /* Sophos site-to-site VPN */
   --c-cloud: #38bdf8;   /* CloudBridge multi-cloud */
   --c-trade: #fbbf24;   /* TradeHunt market data */
@@ -112,7 +112,7 @@ section { padding-block: 72px 8px; scroll-margin-top: 60px; }
 .card p { color: var(--muted); font-size: 16px; margin: 0 0 14px; }
 .card .tags { margin-top: auto; margin-bottom: 0; }
 .k-probe { color: var(--c-probe); } .k-ha { color: var(--c-ha); } .k-mpls { color: var(--c-mpls); }
-.k-linux { color: var(--c-linux); } .k-aws { color: var(--c-aws); } .k-sophos { color: var(--c-sophos); }
+.k-linux { color: var(--c-linux); } .k-sophos { color: var(--c-sophos); }
 .k-cloud { color: var(--c-cloud); } .k-edge { color: var(--c-edge); } .k-trade { color: var(--c-trade); }
 .card .src { font: 500 11px/1 var(--font-mono); letter-spacing: .08em; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 8px; margin-left: 8px; vertical-align: 1px; }
 
@@ -477,15 +477,6 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
           <h3><a href="https://github.com/Jeevanandh32/Adhoc-Network-Infrastructure-using-Linux" target="_blank" rel="noopener">Linux Network Infrastructure</a></h3>
           <p>A start-up network built from scratch on Ubuntu VMs: dual-stack DHCP, master/slave BIND9 DNS with zone transfers, Apache behind UFW and Fail2Ban, automated backups, a strongSwan IKEv2 tunnel, NFS and a Scapy ARP-spoofing attack, each proven with command output.</p>
           <ul class="tags"><li>Ubuntu</li><li>ISC DHCP</li><li>BIND9</li><li>UFW</li><li>strongSwan</li><li>NFS</li><li>Scapy</li></ul>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester" target="_blank" rel="noopener"><img src="assets/aws-s3-diagnostic.webp" alt="boto3 tester checking IAM credentials, network path and S3 bucket, writing a JSON report" loading="lazy" width="1600" height="914"></a>
-        <div class="body">
-          <div class="kind k-aws">Cloud automation <span class="src">Self-driven</span></div>
-          <h3><a href="https://github.com/Jeevanandh32/AWS-S3-Connectivity-Tester" target="_blank" rel="noopener">AWS S3 Storage Diagnostic Automation</a></h3>
-          <p>Python/boto3 tool that validates credentials and checks S3 buckets, objects, multipart uploads and versioning in one run, with a JSON report and clear SDK error handling.</p>
-          <ul class="tags"><li>Python</li><li>boto3</li><li>AWS S3</li><li>IAM</li><li>JSON</li></ul>
         </div>
       </article>
     </div>
