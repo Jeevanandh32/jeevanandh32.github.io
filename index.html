@@ -196,7 +196,6 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 @keyframes step-edge { 0%, 14% { color: var(--bg); background: var(--c-edge); border-radius: 4px; box-shadow: 0 0 0 3px var(--c-edge); } 18%, 100% { color: var(--c-edge); background: transparent; box-shadow: none; } }
 .featured > .poster { display: grid; gap: 16px; }
 /* home lab */
-.featured.lab .tag { color: var(--c-lab); }
 .lab-intro { color: var(--muted); max-width: 70ch; margin: 0 0 30px; }
 .lab-rack { margin: 0 0 22px; }
 .lab-rack img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #0b1220; }
@@ -206,7 +205,17 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
 .labstats b { display: block; font: 700 28px/1.1 var(--font-mono); color: var(--ink); margin-bottom: 6px; }
 .labstats span { color: var(--muted); font-size: 14.5px; line-height: 1.45; }
 @media (max-width: 760px) { .labstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.featured h4 { font: 500 13px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--c-lab); margin: 22px 0 10px; }
+.lab-build .tag { color: var(--c-lab); }
+.lab-build h3 { font-size: 34px; margin: 10px 0 12px; }
+.lab-lede { color: var(--muted); max-width: 80ch; margin: 0 0 24px; }
+.lab-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; }
+.lab-points > div { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 18px 20px; }
+.lab-points h4 { font: 500 13px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-lab); margin: 0 0 10px; }
+.lab-points p { color: var(--muted); margin: 0; font-size: 15.5px; }
+.lab-points ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15.5px; }
+.lab-points li { margin-bottom: 5px; }
+@media (max-width: 980px) { .lab-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .lab-points { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 861px) { .featured > .poster { position: sticky; top: 84px; } }
 .featured .poster img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #0b1220; }
 /* skills: a layered stack, each skill traced to where it was used */
@@ -372,38 +381,25 @@ footer { border-top: 1px solid var(--line); color: var(--dim); font-size: 14px; 
       <div><b>2</b><span>equal-cost next hops to R3, both installed in CEF</span></div>
       <div><b>11</b><span>real faults logged with cause and fix</span></div>
     </div>
-    <div class="featured lab">
-      <div class="poster">
-        <img src="assets/homelab-ecmp.svg" alt="Animation: three CEF lookups on R1 with the same destination and different sources; 10.255.0.1 exits Gi0/1 directly, 10.0.12.1 and 10.0.13.1 exit Gi0/0 through R2" width="1480" height="600" loading="lazy">
-        <img src="assets/homelab-dot1q.svg" alt="Animation: router-on-a-stick, a packet from R1 to R3 through R2 with the 802.1Q tag changing from untagged to 12, routed to 23, then untagged" width="1480" height="600" loading="lazy">
-        <img src="assets/homelab-vrf.svg" alt="Animation: VRF-Lite, customers TEST and CUSTOMER-B both reach 172.16.0.2 over their own VLAN; the global table cannot" width="1480" height="600" loading="lazy">
+    <div class="lab-build">
+      <div class="eyebrow tag">Build 01 · IS-IS · ECMP · VRF-Lite</div>
+      <h3>Two equal-cost paths on real Cisco routers</h3>
+      <p class="lab-lede">Three Cisco 1921 routers and a Catalyst 3560 running IS-IS, with one direct link and one path through R2 using 802.1Q subinterfaces. I set the metrics so the two paths tie, then checked what the router actually does with them.</p>
+      <div class="lab-points">
+        <div><h4>Equal cost by design</h4><p>With default metrics the direct link (10) beats the path through R2 (10 + 10). I raised the direct link to 20, so both paths tie at 20 and R1 installed both next hops in CEF with an equal traffic share.</p></div>
+        <div><h4>Per-flow hashing</h4><p>Keeping the destination fixed and changing only the source IP, CEF picked the direct link for one source and the path through R2 for another. A repeated lookup gave the same answer, so each flow stays on one path.</p></div>
+        <div><h4>Router-on-a-stick</h4><p>R2 joins VLANs 12 and 23 on one port with 802.1Q subinterfaces. Equal cost isn&rsquo;t equal capacity: that path crosses 100 Mb/s FastEthernet and one shared trunk, while the direct link is Gigabit.</p></div>
+        <div><h4>VRF-Lite, same /30 twice</h4><p>Two customers use 172.16.0.0/30 on the routers&rsquo; switch modules, each in its own VRF and VLAN. Each VRF reached its peer, and the global table, as a control, got no replies.</p></div>
+        <div><h4>Real faults, logged</h4><p>11 problems with cause and fix: from an HWIC module that rejects a VLAN allowed-list without the default VLANs, to a first ping lost to ARP that looked like packet loss.</p></div>
+        <div><h4>Next on the rack</h4><ul><li>Unplug the direct link under timestamped probes</li><li>Measure the real traffic split</li><li>Prove one customer&rsquo;s outage spares the other</li><li>SSH-only management VLAN, then the FortiGate</li></ul></div>
       </div>
-      <div>
-        <div class="eyebrow tag">Build 01 · IS-IS · ECMP · VRF-Lite</div>
-        <h3>Two equal-cost paths on real Cisco routers</h3>
-        <p>Three Cisco 1921 routers and a Catalyst 3560 running IS-IS, with one direct link and one path through R2 using 802.1Q subinterfaces. I set the metrics so the two paths tie, then checked what the router actually does with them.</p>
-        <ul>
-          <li>Tuned IS-IS metrics so the direct link (cost 20) ties with two hops through R2 (10 + 10). R1 installed both next hops in CEF with an equal traffic share</li>
-          <li>Kept the destination fixed and changed only the source IP: CEF picked the direct link for one source and the path through R2 for another, which is per-flow hashing in action</li>
-          <li>Reused the same /30 for two customers with VRF-Lite on the routers&rsquo; switch modules. Each VRF reached its peer, and the global table got no replies</li>
-          <li>Logged 11 real faults and their fixes, from a VLAN allowed-list rule on the HWIC module to an ARP warm-up that looked like packet loss</li>
-        </ul>
-        <p>Equal cost isn&rsquo;t equal capacity: the R2 path crosses 100 Mb/s FastEthernet ports and shares one trunk, while the direct link is Gigabit.</p>
-        <h4>Next on the rack</h4>
-        <ul>
-          <li>Unplug the direct link under timestamped probes to measure convergence</li>
-          <li>Measure the real traffic split with many flows and interface counters</li>
-          <li>Prove one customer&rsquo;s outage doesn&rsquo;t touch the other</li>
-          <li>Management VLAN with SSH-only access, then the FortiGate as the lab&rsquo;s firewall edge</li>
-        </ul>
-        <ul class="tags">
-          <li>IS-IS</li><li>ECMP / CEF</li><li>802.1Q</li><li>Router-on-a-stick</li><li>VRF-Lite</li><li>Cisco IOS</li><li>Catalyst</li>
-        </ul>
-        <div class="links">
-          <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/walkthrough.md" target="_blank" rel="noopener">Full walkthrough →</a>
-          <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab" target="_blank" rel="noopener">Configs and console evidence →</a>
-          <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md" target="_blank" rel="noopener">Troubleshooting log →</a>
-        </div>
+      <ul class="tags">
+        <li>IS-IS</li><li>ECMP / CEF</li><li>802.1Q</li><li>Router-on-a-stick</li><li>VRF-Lite</li><li>Cisco IOS</li><li>Catalyst</li>
+      </ul>
+      <div class="links">
+        <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/walkthrough.md" target="_blank" rel="noopener">Full walkthrough →</a>
+        <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab" target="_blank" rel="noopener">Configs and console evidence →</a>
+        <a href="https://github.com/Jeevanandh32/cisco-isis-ecmp-lab/blob/main/docs/troubleshooting.md" target="_blank" rel="noopener">Troubleshooting log →</a>
       </div>
     </div>
   </section>
